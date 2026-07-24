@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XP Tasks</title>
+
+    <!-- Compatibilidad PWA Android y Móvil -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- Manifest y Estilos -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+    <header class="header">
+        <h1 id="appTitle">XP Tasks</h1>
+        <p>Convierte tus tareas en progreso.</p>
+        
+        <!-- Botón de Instalación (Oculto por defecto) -->
+        <button id="installAppButton" class="btnInstall" style="display: none;">
+            📲 Instalar Aplicación
+        </button>
+    </header>
+
+    <section class="playerCard">
+        <div class="playerInfo">
+            <div>
+                <small>Nivel</small>
+                <strong id="playerLevel">1</strong>
+            </div>
+            <div>
+                <small>XP</small>
+                <strong><span id="playerXP">0</span> / 100</strong>
+            </div>
+            <div>
+                <small>Monedas</small>
+                <strong id="playerCoins">0</strong>
+            </div>
+        </div>
+        <div class="xpBar">
+            <div id="xpFill" class="xpFill"></div>
+        </div>
+    </section>
+
+    <section class="quickCapture">
+        <input
+            id="taskInput"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="¿Qué no querés olvidar?"
+        >
+        <button id="addTaskButton">Agregar</button>
+    </section>
+
+    <section class="tasks">
+        <h2>Pendientes</h2>
+        <div id="tasksList"></div>
+    </section>
+
+    <div id="toast" class="toast">+10 XP</div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
